@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
 import Service from "@/components/Service";
-import TechStack from "@/components/TechStackWrapper";
+import TechStack from "@/components/TechStack";
 import Review from "@/components/Review";
 import Status from "@/components/StatsDashboard";
 import BlogSection from "@/components/BlogSection";

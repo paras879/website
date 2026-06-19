@@ -1,8 +1,3 @@
-"use client";
-
-import { useState, useRef, useCallback, useEffect } from "react";
-import { motion } from "framer-motion";
-
 /* ═══════════════════════════════════════════════════════
    COLOR TOKENS
    ═══════════════════════════════════════════════════════ */
@@ -181,8 +176,8 @@ function InfiniteMarquee() {
       <style dangerouslySetInnerHTML={{
           __html: `
           .mask-grad {
-              mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-              -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+              mask-image: linear-gradient(to right, transparent, block 15%, block 85%, transparent);
+              -webkit-mask-image: linear-gradient(to right, transparent, block 15%, block 85%, transparent);
           }
           .hover-pause:hover .animate-infinite-marquee {
               animation-play-state: paused;
@@ -204,10 +199,8 @@ function InfiniteMarquee() {
    MAIN COMPONENT
    ═══════════════════════════════════════════════════════ */
 export default function TrustedClients() {
-  const sectionRef = useRef(null);
-
   return (
-    <section ref={sectionRef} className="relative py-10 md:py-14 lg:py-20 overflow-hidden bg-background border-b border-slate-200 dark:border-white/5 transition-colors duration-300">
+    <section className="relative py-10 md:py-14 lg:py-20 overflow-hidden bg-background border-b border-slate-200 dark:border-white/5 transition-colors duration-300">
       {/* Ambient Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Aurora */}

@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const newsItems = [
     { id: 1, date: "May 20, 2026", type: "Press Release", title: "RecentureSoft Acquiring Stellar AI to Expand Machine Learning Offerings", link: "#" },
     { id: 2, date: "April 15, 2026", type: "Company News", title: "Announcing Our New European Headquarters in London", link: "#" },
@@ -20,7 +16,7 @@ export default function NewsList() {
                 </div>
 
                 <div className="space-y-4 md:space-y-6">
-                    {newsItems.map((item, index) => (
+                    {newsItems.map((item) => (
                         <a
                             key={item.id}
                             href={item.link}

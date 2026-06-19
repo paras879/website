@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 /* Color tokens — must match StatsDashboard.jsx */
 const C = {
   primary:   "#06E6FF",

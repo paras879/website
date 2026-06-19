@@ -1,4 +1,3 @@
-"use client";
 
 const C = {
   primary: "#06E6FF",

@@ -1,4 +1,3 @@
-"use client";
 
 /* Color token — must match StatsDashboard.jsx */
 const PRIMARY = "#06E6FF";

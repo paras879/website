@@ -1,7 +1,4 @@
-"use client";
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ShieldCheck, EyeOff, FileKey, RefreshCcw } from 'lucide-react';
 
 const summaries = [
@@ -38,13 +35,21 @@ const summaries = [
 export default function QuickSummary() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes qsFadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .qs-fade-in {
+          animation: qsFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          opacity: 0;
+        }
+      `}} />
       {summaries.map((item, index) => (
-        <motion.div
+        <div
           key={index}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
-          className="p-6 rounded-2xl bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/50 hover:bg-white/60 dark:hover:bg-zinc-900/60 transition-colors"
+          className="qs-fade-in p-6 rounded-2xl bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md border border-zinc-200/50 dark:border-zinc-800/50 hover:bg-white/60 dark:hover:bg-zinc-900/60 transition-colors"
+          style={{ animationDelay: `${index * 100}ms` }}
         >
           <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${item.bg}`}>
             <item.icon className={`w-6 h-6 ${item.color}`} />
@@ -53,7 +58,7 @@ export default function QuickSummary() {
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {item.description}
           </p>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

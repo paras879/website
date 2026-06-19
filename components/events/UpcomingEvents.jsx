@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const events = [
     { id: 1, type: "Webinar", title: "Mastering Cloud-Native Microservices", date: "June 15, 2026", time: "10:00 AM EST", location: "Online", speakers: "Dr. Elena Rostova", color: "from-blue-500/20 to-cyan-500/20", borderColor: "border-cyan-500/30" },
     { id: 2, type: "Conference", title: "Enterprise AI Summit 2026", date: "July 22, 2026", time: "9:00 AM EST", location: "New York, NY", speakers: "Industry Leaders", color: "from-purple-500/20 to-indigo-500/20", borderColor: "border-purple-500/30" },
@@ -18,7 +14,7 @@ export default function UpcomingEvents() {
                 </div>
 
                 <div className="flex flex-col gap-8">
-                    {events.map((event, index) => (
+                    {events.map((event) => (
                         <div 
                             key={event.id}
                             className={`relative bg-gradient-to-r ${event.color} border ${event.borderColor} p-8 lg:p-10 rounded-3xl backdrop-blur-xl group hover:scale-[1.02] transition-all duration-300 overflow-hidden`}

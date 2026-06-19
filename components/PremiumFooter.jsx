@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import {
     FaFacebookF,
@@ -9,6 +7,7 @@ import {
     FaInstagram,
     FaYoutube,
 } from "react-icons/fa";
+import NewsletterForm from "./NewsletterForm";
 
 
 export default function PremiumFooter() {
@@ -33,27 +32,27 @@ export default function PremiumFooter() {
                             Engineering extraordinary digital experiences. We partner with visionaries to build high-performance software, web, and mobile solutions.
                         </p>
                         <div className="flex gap-4">
-                            <a className="w-12 h-12 rounded-full bg-[#4267B2] flex items-center justify-center text-white hover:scale-110 transition-all">
+                            <a href="https://facebook.com/recenturesoft" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-12 h-12 rounded-full bg-[#4267B2] flex items-center justify-center text-white hover:scale-110 transition-all">
                                 <FaFacebookF size={18} />
                             </a>
 
-                            <a className="w-12 h-12 rounded-full bg-[#1DA1F2] flex items-center justify-center text-white hover:scale-110 transition-all">
+                            <a href="https://x.com/recenturesoft" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-12 h-12 rounded-full bg-[#1DA1F2] flex items-center justify-center text-white hover:scale-110 transition-all">
                                 <FaTwitter size={18} />
                             </a>
 
-                            <a className="w-12 h-12 rounded-full bg-[#0A66C2] flex items-center justify-center text-white hover:scale-110 transition-all">
+                            <a href="https://linkedin.com/company/recenturesoft" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-12 h-12 rounded-full bg-[#0A66C2] flex items-center justify-center text-white hover:scale-110 transition-all">
                                 <FaLinkedinIn size={18} />
                             </a>
 
-                            <a className="w-12 h-12 rounded-full bg-[#E60023] flex items-center justify-center text-white hover:scale-110 transition-all">
+                            <a href="https://pinterest.com/recenturesoft" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className="w-12 h-12 rounded-full bg-[#E60023] flex items-center justify-center text-white hover:scale-110 transition-all">
                                 <FaPinterestP size={18} />
                             </a>
 
-                            <a className="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-500 flex items-center justify-center text-white hover:scale-110 transition-all">
+                            <a href="https://instagram.com/recenturesoft" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-500 flex items-center justify-center text-white hover:scale-110 transition-all">
                                 <FaInstagram size={18} />
                             </a>
 
-                            <a className="w-12 h-12 rounded-full bg-[#FF0000] flex items-center justify-center text-white hover:scale-110 transition-all">
+                            <a href="https://youtube.com/@recenturesoft" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-12 h-12 rounded-full bg-[#FF0000] flex items-center justify-center text-white hover:scale-110 transition-all">
                                 <FaYoutube size={18} />
                             </a>
                         </div>
@@ -91,18 +90,7 @@ export default function PremiumFooter() {
                         <p className="text-slate-500 dark:text-gray-400 text-sm font-light mb-2 md:mb-4 leading-relaxed">
                             Subscribe to our newsletter for the latest insights in enterprise tech.
                         </p>
-                        <form className="relative" onSubmit={(e) => e.preventDefault()}>
-                            <input
-                                type="email"
-                                placeholder="Enter your email"
-                                className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full px-6 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
-                            />
-                            <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-cyan-500 text-white p-2 rounded-full hover:bg-cyan-400 transition-colors">
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                </svg>
-                            </button>
-                        </form>
+                        <NewsletterForm />
                     </div>
 
                 </div>

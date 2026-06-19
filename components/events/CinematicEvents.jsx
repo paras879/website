@@ -1,7 +1,3 @@
-"use client";
-
-import { useRef, useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 // ==========================================
@@ -263,7 +259,7 @@ function InfiniteEventMarquee() {
                 ))}
             </div>
 
-            <style jsx>{`
+            <style dangerouslySetInnerHTML={{__html: `
                 .animate-marquee {
                     animation: marquee 30s linear infinite;
                 }
@@ -271,7 +267,7 @@ function InfiniteEventMarquee() {
                     0% { transform: translateX(0); }
                     100% { transform: translateX(-50%); }
                 }
-            `}</style>
+            `}} />
         </section>
     );
 }
@@ -293,9 +289,9 @@ function EmployeeTestimonials() {
                             key={i}
                             className="p-4 md:p-6 lg:p-8 rounded-3xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-sm hover:-translate-y-2 hover:border-cyan-500/30 transition-all duration-300 shadow-sm dark:shadow-none"
                         >
-                            <div className="text-cyan-500 dark:text-cyan-400 mb-6 text-4xl">"</div>
+                            <div className="text-cyan-500 dark:text-cyan-400 mb-6 text-4xl">&ldquo;</div>
                             <p className="text-slate-600 dark:text-slate-300 text-lg mb-8 line-clamp-4">
-                                "Joining RecentureSoft was the best career move. The events, the global culture, and the absolute focus on engineering excellence makes every day exciting."
+                                &ldquo;Joining RecentureSoft was the best career move. The events, the global culture, and the absolute focus on engineering excellence makes every day exciting.&rdquo;
                             </p>
                             <div className="flex items-center gap-4">
                                 <div className="w-12 h-12 rounded-full overflow-hidden relative">
@@ -328,7 +324,7 @@ function EventsCTA() {
                     Want To Build The <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-500">Future</span> With Us?
                 </h2>
                 <p className="text-[clamp(0.9rem,1.5vw,1.1rem)] text-slate-600 dark:text-slate-400 max-w-xl">
-                    Whether you're looking to join our engineering teams or partner with us for your next digital transformation, we're ready.
+                    Whether you&apos;re looking to join our engineering teams or partner with us for your next digital transformation, we&apos;re ready.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
                     <button className="px-8 py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:-translate-y-1">

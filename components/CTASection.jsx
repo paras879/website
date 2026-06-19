@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 export default function CTASection({ title = "Ready to build something extraordinary?", description = "Let's turn your vision into reality. Partner with us to engineer digital experiences that scale.", primaryBtnText = "Start a Project", secondaryBtnText = "Schedule a Call" }) {
     return (
         <section className="relative pt-2 pb-10 md:pt-4 md:pb-14 lg:pt-6 lg:pb-20 overflow-hidden bg-background flex items-center justify-center transition-colors duration-300">

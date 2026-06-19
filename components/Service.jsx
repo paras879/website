@@ -1,7 +1,4 @@
-"use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 
 
 // ── High Performance SVG Graphics for Services ──
@@ -166,7 +163,7 @@ const services = [
     }
 ];
 
-function ServiceCard({ service, isMobile }) {
+function ServiceCard({ service }) {
     const gradientColors = {
         cyan: "rgba(34, 211, 238, 0.2)",
         blue: "rgba(59, 130, 246, 0.2)",
@@ -179,14 +176,12 @@ function ServiceCard({ service, isMobile }) {
             className={`group relative flex flex-col lg:flex-row justify-between overflow-hidden rounded-[1.5rem] md:rounded-[2rem] bg-slate-50/50 dark:bg-white/[0.015] border border-slate-200 dark:border-white/5 backdrop-blur-2xl p-4 md:p-5 lg:p-8 ${service.colSpan} hover:bg-white dark:hover:bg-white/[0.03] hover:-translate-y-1 transition-all duration-500 shadow-premium dark:shadow-2xl`}
         >
             {/* Spotlight Glow (CSS Radial Gradient) */}
-            {!isMobile && (
-                <div
-                    className="pointer-events-none absolute -inset-px rounded-[1.5rem] md:rounded-[2rem] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                    style={{
-                        background: `radial-gradient(600px circle at 50% 50%, ${gradientColors[service.color]}, transparent 60%)`
-                    }}
-                />
-            )}
+            <div
+                className="pointer-events-none absolute -inset-px rounded-[1.5rem] md:rounded-[2rem] opacity-0 transition-opacity duration-500 group-hover:opacity-100 hidden lg:block"
+                style={{
+                    background: `radial-gradient(600px circle at 50% 50%, ${gradientColors[service.color]}, transparent 60%)`
+                }}
+            />
 
             {/* Moving Gradient Border on Hover */}
             <div className={`pointer-events-none absolute inset-0 rounded-[1.5rem] md:rounded-[2rem] border-[1.5px] border-transparent group-hover:border-slate-300 dark:group-hover:border-white/20 transition-all duration-700 bg-gradient-to-br ${service.accent} opacity-0 group-hover:opacity-20`} />
@@ -214,22 +209,13 @@ function ServiceCard({ service, isMobile }) {
             >
                 {/* Fallback glow behind the 3D model */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.accent} blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-700`} />
-                <service.Scene isMobile={isMobile} />
+                <service.Scene />
             </div>
         </div>
     );
 }
 
 export default function EnterpriseServices() {
-    const [isMobile, setIsMobile] = useState(false);
-
-    useEffect(() => {
-        const handleResize = () => setIsMobile(window.innerWidth < 1024);
-        handleResize();
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
     return (
         <section className="font-manrope relative w-full py-[clamp(1.5rem,4vw,4.5rem)] bg-background px-4 md:px-8 lg:px-12 border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
             <div className="max-w-[1400px] mx-auto flex flex-col gap-[clamp(1.25rem,2.5vw,2rem)]">
@@ -251,7 +237,7 @@ export default function EnterpriseServices() {
                 {/* Bento Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-[clamp(1.25rem,2.5vw,2rem)] auto-rows-fr perspective-1000">
                     {services.map((service, idx) => (
-                        <ServiceCard key={idx} service={service} isMobile={isMobile} />
+                        <ServiceCard key={idx} service={service} />
                     ))}
                 </div>
             </div>

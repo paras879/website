@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import {
     FaFacebookF,
@@ -27,20 +23,16 @@ const FOOTER_LINKS = {
    UTILITY COMPONENTS
    ═══════════════════════════════════════════════════════ */
 function GlassCard({ children, delay = 0, hoverColorClass = "from-primary to-accent", tilt = true, className = "" }) {
-    const [hovered, setHovered] = useState(false);
-
     return (
         <div
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className={`relative rounded-2xl cursor-pointer hover:-translate-y-3 hover:scale-[1.03] hover:shadow-[0_25px_60px_rgba(99,102,241,0.15)] transition-all duration-500 ${className}`}
+            className={`group relative rounded-2xl cursor-pointer hover:-translate-y-3 hover:scale-[1.03] hover:shadow-[0_25px_60px_rgba(99,102,241,0.15)] transition-all duration-500 ${className}`}
         >
             <div
                 className={`relative p-8 rounded-2xl min-h-[180px] h-full overflow-hidden flex flex-col z-10 bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-xl shadow-premium`}
             >
                 {/* Border trace animation on hover */}
                 <div
-                    className={`absolute inset-0 rounded-2xl pointer-events-none opacity-0 bg-gradient-to-tr ${hoverColorClass} mix-blend-overlay transition-opacity duration-300 ${hovered ? 'opacity-30' : ''}`}
+                    className={`absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-30 bg-gradient-to-tr ${hoverColorClass} mix-blend-overlay transition-opacity duration-300`}
                 />
                 <div className="relative z-20">{children}</div>
             </div>
@@ -144,6 +136,7 @@ export default function FutureFooter() {
                                     href={url}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label={name}
                                     className={`w-12 h-12 rounded-full ${bg} flex items-center justify-center text-white hover:scale-110 transition-all`}
                                 >
                                     <Icon size={18} />

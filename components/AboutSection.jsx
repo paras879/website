@@ -1,10 +1,5 @@
-"use client";
-
-import { useState, useRef, Suspense, useMemo } from "react";
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
-import { motion } from "framer-motion";
-import dynamic from "next/dynamic";
 
 // Elegant, high-performance SVG tech orbit background to replace 3D canvas
 function TechOrbitBackground() {
@@ -201,11 +196,18 @@ export default function AboutSection() {
                         </TiltCard>
 
                         {/* Center Floating Glass Status Badge */}
-                        <motion.div
-                            animate={{ y: [0, -12, 0] }}
-                            transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-xl shadow-2xl rounded-2xl px-6 py-5 z-30 flex flex-col items-center min-w-[150px]"
+                        <div
+                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-xl shadow-2xl rounded-2xl px-6 py-5 z-30 flex flex-col items-center min-w-[150px] animate-floatBadge"
                         >
+                            <style dangerouslySetInnerHTML={{ __html: `
+                                @keyframes floatBadge {
+                                    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+                                    50% { transform: translate(-50%, -50%) translateY(-12px); }
+                                }
+                                .animate-floatBadge {
+                                    animation: floatBadge 4.5s ease-in-out infinite;
+                                }
+                            `}} />
                             <span className="w-3.5 h-3.5 bg-green-400 rounded-full animate-ping absolute top-3 right-3" />
                             <span className="w-3.5 h-3.5 bg-green-500 rounded-full absolute top-3 right-3" />
                             <h4 className="text-3xl font-extrabold text-cyan-500 dark:text-cyan-400">
@@ -214,7 +216,7 @@ export default function AboutSection() {
                             <p className="text-slate-500 dark:text-gray-300 text-xs mt-1 uppercase tracking-wider text-center">
                                 Successful Projects
                             </p>
-                        </motion.div>
+                        </div>
                     </div>
 
                 </div>

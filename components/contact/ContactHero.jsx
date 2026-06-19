@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const STATS = [
     { value: "500+", label: "Projects Delivered" },
     { value: "120+", label: "Global Clients" },
@@ -165,28 +161,26 @@ function CSSGlobe() {
                 />
 
                 {/* Floating satellite dot on ring 1 */}
-                <motion.div
+                <div
                     className="absolute w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
-                    style={{ top: "50%", left: "50%" }}
-                    animate={{
-                        x: [85, 0, -85, 0, 85],
-                        y: [0, 30, 0, -30, 0],
+                    style={{
+                        top: "50%",
+                        left: "50%",
+                        animation: "orbit1 8s linear infinite"
                     }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                 />
                 {/* Floating satellite dot on ring 2 */}
-                <motion.div
+                <div
                     className="absolute w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_rgba(168,85,247,0.8)]"
-                    style={{ top: "50%", left: "50%" }}
-                    animate={{
-                        x: [-70, 0, 70, 0, -70],
-                        y: [0, -25, 0, 25, 0],
+                    style={{
+                        top: "50%",
+                        left: "50%",
+                        animation: "orbit2 12s linear infinite"
                     }}
-                    transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                 />
             </div>
 
-            <style jsx>{`
+            <style dangerouslySetInnerHTML={{__html: `
                 @keyframes orbitSpin1 {
                     from { transform: rotateX(70deg) rotateZ(0deg); }
                     to   { transform: rotateX(70deg) rotateZ(360deg); }
@@ -195,7 +189,63 @@ function CSSGlobe() {
                     from { transform: rotateX(55deg) rotateZ(30deg); }
                     to   { transform: rotateX(55deg) rotateZ(390deg); }
                 }
-            `}</style>
+                @keyframes orbit1 {
+                    0% { transform: translate(-50%, -50%) translate(85px, 0); }
+                    25% { transform: translate(-50%, -50%) translate(0, 30px); }
+                    50% { transform: translate(-50%, -50%) translate(-85px, 0); }
+                    75% { transform: translate(-50%, -50%) translate(0, -30px); }
+                    100% { transform: translate(-50%, -50%) translate(85px, 0); }
+                }
+                @keyframes orbit2 {
+                    0% { transform: translate(-50%, -50%) translate(-70px, 0); }
+                    25% { transform: translate(-50%, -50%) translate(0, -25px); }
+                    50% { transform: translate(-50%, -50%) translate(70px, 0); }
+                    75% { transform: translate(-50%, -50%) translate(0, 25px); }
+                    100% { transform: translate(-50%, -50%) translate(-70px, 0); }
+                }
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(15px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                @keyframes fadeInUpLarge {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                @keyframes scaleIn {
+                    from {
+                        opacity: 0;
+                        transform: scale(0.92);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: scale(1);
+                    }
+                }
+                .animate-fade-in-up {
+                    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                    opacity: 0;
+                }
+                .animate-fade-in-up-large {
+                    animation: fadeInUpLarge 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                    opacity: 0;
+                }
+                .animate-scale-in {
+                    animation: scaleIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                    opacity: 0;
+                }
+            `}} />
         </div>
     );
 }
@@ -214,29 +264,23 @@ export default function ContactHero() {
 
                     {/* LEFT CONTENT (45%) */}
                     <div className="lg:col-span-5 flex flex-col items-start gap-6 z-20 order-2 lg:order-1">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-[clamp(2rem,8vw,4rem)] lg:text-[3.25rem] font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight"
+                        <h1
+                            className="text-[clamp(2rem,8vw,4rem)] lg:text-[3.25rem] font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight animate-fade-in-up"
+                            style={{ animationDelay: "100ms" }}
                         >
                             Delivering Enterprise Technology <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-500 dark:from-cyan-400 dark:to-blue-500">Worldwide</span>
-                        </motion.h1>
+                        </h1>
 
-                        <motion.p
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-[clamp(1rem,1.5vw,1.25rem)] text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed"
+                        <p
+                            className="text-[clamp(1rem,1.5vw,1.25rem)] text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed animate-fade-in-up"
+                            style={{ animationDelay: "200ms" }}
                         >
                             RecentureSoft helps businesses build AI products, enterprise software, cloud infrastructure, and digital experiences across multiple countries and industries.
-                        </motion.p>
+                        </p>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 }}
-                            className="flex flex-col sm:flex-row w-full gap-3 pt-2"
+                        <div
+                            className="flex flex-col sm:flex-row w-full gap-3 pt-2 animate-fade-in-up"
+                            style={{ animationDelay: "300ms" }}
                         >
                             <button className="px-7 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded-lg transition-colors">
                                 Start a Project
@@ -244,14 +288,12 @@ export default function ContactHero() {
                             <button className="px-7 py-3.5 bg-slate-200/50 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-white font-semibold rounded-lg transition-colors backdrop-blur-sm">
                                 Schedule Consultation
                             </button>
-                        </motion.div>
+                        </div>
 
                         {/* Trust Indicators */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.4 }}
-                            className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 pt-2 w-full max-w-lg border-t border-slate-200 dark:border-white/10 mt-2"
+                        <div
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 pt-2 w-full max-w-lg border-t border-slate-200 dark:border-white/10 mt-2 animate-fade-in-up"
+                            style={{ animationDelay: "400ms" }}
                         >
                             {TRUST_INDICATORS.map((indicator, i) => (
                                 <div key={i} className="flex items-center gap-2">
@@ -263,28 +305,24 @@ export default function ContactHero() {
                                     <span className="text-xs md:text-sm font-medium text-slate-600 dark:text-slate-300">{indicator}</span>
                                 </div>
                             ))}
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* RIGHT: CSS ANIMATED GLOBE (55%) */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.92 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-                        className="lg:col-span-7 w-full flex items-center justify-center order-1 lg:order-2"
+                    <div
+                        className="lg:col-span-7 w-full flex items-center justify-center order-1 lg:order-2 animate-scale-in"
+                        style={{ animationDelay: "200ms" }}
                     >
                         <div className="w-full max-w-[280px] sm:max-w-[360px] md:max-w-[460px] lg:max-w-[520px] mx-auto h-[280px] sm:h-[360px] md:h-[420px] lg:h-[500px] flex items-center justify-center">
                             <CSSGlobe />
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
 
                 {/* --- ENTERPRISE STATS ROW --- */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-5 pt-2"
+                <div
+                    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-5 pt-2 animate-fade-in-up-large"
+                    style={{ animationDelay: "500ms" }}
                 >
                     {STATS.map((stat, i) => (
                         <div
@@ -295,7 +333,7 @@ export default function ContactHero() {
                             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium tracking-wide uppercase">{stat.label}</span>
                         </div>
                     ))}
-                </motion.div>
+                </div>
 
             </div>
         </section>

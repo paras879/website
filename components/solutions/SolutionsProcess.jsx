@@ -1,9 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-
-
 const PROCESS_STEPS = [
     { num: "01", title: "Discovery & Architecture", desc: "We analyze your business goals and architect a scalable cloud-native solution tailored to your enterprise." },
     { num: "02", title: "Agile Engineering", desc: "Our global teams build your product in iterative sprints, ensuring transparency and rapid delivery." },

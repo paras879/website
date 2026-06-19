@@ -1,14 +1,6 @@
 "use client";
 
 import { useRef, useState, useEffect, useMemo } from "react";
-import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-// Register GSAP plugins safely on client side
-if (typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger);
-}
 
 // ── Scalable Vector Graphics for Core Technology Branding ──
 const TECH_ICONS = {
@@ -290,7 +282,6 @@ function BentoCell({ colSpan, rowSpan, className, children }) {
 }
 
 export default function TechStack() {
-    const sectionRef = useRef(null);
     const [activeTech, setActiveTech] = useState(null);
 
     const techList = [
@@ -326,7 +317,7 @@ export default function TechStack() {
 
 
     return (
-        <section ref={sectionRef} className="relative py-[clamp(1.5rem,4vw,4.5rem)] bg-background transition-colors duration-300 overflow-hidden select-none">
+        <section className="relative py-[clamp(1.5rem,4vw,4.5rem)] bg-background transition-colors duration-300 overflow-hidden select-none">
             {/* Soft Glowing Accent Spotlights */}
             <div className="absolute top-1/4 right-0 w-[300px] md:w-[450px] h-[300px] md:h-[450px] bg-cyan-400/10 dark:bg-cyan-950/10 blur-[100px] md:blur-[150px] rounded-full pointer-events-none" />
             <div className="absolute bottom-1/4 left-0 w-[300px] md:w-[450px] h-[300px] md:h-[450px] bg-indigo-400/10 dark:bg-indigo-950/10 blur-[100px] md:blur-[150px] rounded-full pointer-events-none" />

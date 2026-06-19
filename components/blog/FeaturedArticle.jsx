@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 export default function FeaturedArticle() {
@@ -11,11 +8,19 @@ export default function FeaturedArticle() {
                     <h2 className="text-[clamp(2rem,3vw,3rem)] font-extrabold text-slate-900 dark:text-white">Featured Insight</h2>
                 </div>
 
-                <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="relative h-[500px] lg:h-[600px] rounded-[2.5rem] overflow-hidden group cursor-pointer border border-white/10"
+                <style dangerouslySetInnerHTML={{__html: `
+                    @keyframes faFadeIn {
+                        from { opacity: 0; transform: translateY(20px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                    .fa-fade-in {
+                        animation: faFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                        opacity: 0;
+                    }
+                `}} />
+
+                <div 
+                    className="fa-fade-in relative h-[500px] lg:h-[600px] rounded-[2.5rem] overflow-hidden group cursor-pointer border border-white/10"
                 >
                     <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/80 to-transparent z-10" />
                     <div className="absolute inset-0 z-0 h-full w-full overflow-hidden">
@@ -35,7 +40,7 @@ export default function FeaturedArticle() {
                                     Engineering
                                 </span>
                                 <span className="text-gray-400 text-sm">May 12, 2026</span>
-                            </div>
+                             </div>
                             <h3 className="text-[clamp(2rem,4vw,3.5rem)] font-bold text-white leading-tight mb-6 group-hover:text-cyan-300 transition-colors duration-300">
                                 Architecting for the Future: How AI is Reshaping Enterprise Microservices.
                             </h3>
@@ -59,7 +64,7 @@ export default function FeaturedArticle() {
                             </div>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );
